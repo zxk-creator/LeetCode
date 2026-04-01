@@ -1,0 +1,38 @@
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Solution
+{
+public:
+    vector<vector<int>> merge(vector<vector<int>> &intervals)
+    {
+        if (intervals.empty()) return{};
+
+        sort(intervals.begin(),intervals.end());
+
+        vector<vector<int>> res;
+
+        res.push_back(intervals[0]);
+
+        for (int i = 0;i < intervals.size();i++)
+        {
+            if (intervals[i][0] <= res.back()[1]){
+                res.back()[1] = max(res.back()[1],intervals[i][1]);
+            }
+            else{
+                res.push_back(intervals[i]);
+            }
+        }
+
+        return res;
+    }
+
+private:
+    template<typename T>
+    T max(T num1,T num2)
+    {
+        if(num1 > num2) return num1;
+        else return num2;
+    }
+};
